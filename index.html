@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kosovo Life - Social Media Launch Strategy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #1a365d;
+        --secondary: #c53030;
+        --accent: #d69e2e;
+        --bg-dark: #0f172a;
+        --bg-card: #1e293b;
+        --bg-card-hover: #334155;
+        --text-light: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --gradient-1: linear-gradient(
+          135deg,
+          #1a365d 0%,
+          #2c5282 50%,
+          #1a365d 100%
+        );
+        --gradient-2: linear-gradient(135deg, #c53030 0%, #e53e3e 100%);
+        --gradient-accent: linear-gradient(135deg, #d69e2e 0%, #ecc94b 100%);
+        --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+      .bg-pattern {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.03;
+        background-image: radial-gradient(
+            circle at 25% 25%,
+            #c53030 1px,
+            transparent 1px
+          ),
+          radial-gradient(circle at 75% 75%, #d69e2e 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+
+      /* Header */
+      .header {
+        position: relative;
+        padding: 80px 40px;
+        text-align: center;
+        background: var(--gradient-1);
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(213, 158, 46, 0.1) 0%,
+          transparent 50%
+        );
+        animation: pulse 15s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.2);
+          opacity: 0.8;
+        }
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .flag-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: inline-block;
+        animation: wave 2s ease-in-out infinite;
+      }
+
+      @keyframes wave {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(5deg);
+        }
+      }
+
+      .header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+        text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .header h1 span {
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 700px;
+        margin: 0 auto 30px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .badge::before {
+        content: "🍁";
+      }
+
+      /* Navigation */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 20px;
+      }
+
+      .nav-inner {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 16px 0;
+        scrollbar-width: none;
+      }
+
+      .nav-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-link {
+        flex-shrink: 0;
+        padding: 10px 20px;
+        background: var(--bg-card);
+        color: var(--text-light);
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+      }
+
+      .nav-link:hover {
+        background: var(--bg-card-hover);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .nav-link.active {
+        background: var(--gradient-2);
+        border-color: transparent;
+      }
+
+      /* Main Content */
+      .main {
+        position: relative;
+        z-index: 1;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 60px 20px;
+      }
+
+      /* Week Section */
+      .week-section {
+        margin-bottom: 80px;
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .week-header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 40px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--border);
+      }
+
+      .week-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 70px;
+        height: 70px;
+        background: var(--gradient-2);
+        border-radius: 16px;
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .week-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+
+      .week-subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-top: 4px;
+      }
+
+      /* Day Cards */
+      .days-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 24px;
+      }
+
+      .day-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      .day-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+        border-color: var(--accent);
+      }
+
+      .day-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-accent);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .day-card:hover::before {
+        opacity: 1;
+      }
+
+      .day-header {
+        padding: 24px 24px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+
+      .day-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .day-num {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--gradient-1);
+        border-radius: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 1.2rem;
+      }
+
+      .day-info {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .day-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .day-date {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .platform-tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .platform-tag {
+        padding: 4px 10px;
+        background: rgba(213, 158, 46, 0.15);
+        color: var(--accent);
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .day-content {
+        padding: 20px 24px 24px;
+      }
+
+      .day-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+
+      .post-type {
+        display: inline-block;
+        padding: 4px 12px;
+        background: var(--bg-card-hover);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .content-section {
+        margin-bottom: 16px;
+      }
+
+      .content-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--accent);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .content-text {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .content-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .content-list li {
+        padding: 6px 0 6px 20px;
+        position: relative;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .content-list li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      .cta-box {
+        background: rgba(213, 158, 46, 0.1);
+        border: 1px solid rgba(213, 158, 46, 0.3);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 16px;
+      }
+
+      .cta-box p {
+        font-size: 0.9rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* Special Sections */
+      .special-section {
+        background: var(--gradient-1);
+        border-radius: 24px;
+        padding: 50px;
+        margin: 60px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .special-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(213, 158, 46, 0.2) 0%,
+          transparent 70%
+        );
+      }
+
+      .special-section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      /* Schedule Table */
+      .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        background: var(--bg-card);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        padding: 18px 24px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .schedule-table th {
+        background: var(--bg-card-hover);
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .schedule-table td {
+        font-size: 0.95rem;
+      }
+
+      .schedule-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .schedule-table tr:hover td {
+        background: rgba(213, 158, 46, 0.05);
+      }
+
+      .day-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: var(--gradient-accent);
+        border-radius: 8px;
+        margin-right: 12px;
+        font-size: 0.9rem;
+      }
+
+      /* Tips Section */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .tip-card {
+        background: var(--bg-card);
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        transition: all 0.3s ease;
+      }
+
+      .tip-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-4px);
+      }
+
+      .tip-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: var(--gradient-2);
+        border-radius: 10px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .tip-card h4 {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+      }
+
+      .tip-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Hashtags */
+      .hashtags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .hashtag {
+        padding: 8px 16px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-family: "JetBrains Mono", monospace;
+        transition: all 0.3s ease;
+      }
+
+      .hashtag:hover {
+        background: var(--accent);
+        color: var(--bg-dark);
+        transform: scale(1.05);
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 60px 20px;
+        border-top: 1px solid var(--border);
+        margin-top: 60px;
+      }
+
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .footer-logo span {
+        color: var(--accent);
+      }
+
+      .footer p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header {
+          padding: 50px 20px;
+        }
+
+        .days-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .special-section {
+          padding: 30px 20px;
+        }
+
+        .week-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+          padding: 12px 16px;
+          font-size: 0.85rem;
+        }
+      }
+
+      /* Print Styles */
+      @media print {
+        .nav {
+          display: none;
+        }
+
+        .day-card {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        body {
+          background: white;
+          color: black;
+        }
+
+        .day-card {
+          border: 1px solid #ccc;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-pattern"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="flag-icon">🇽🇰</div>
+        <h1>Kosovo Life <span>Launch Strategy</span></h1>
+        <p>
+          A comprehensive 30-day social media launch plan to build awareness,
+          engagement, and community for your expat resource website.
+        </p>
+        <div class="badge">Created by The Crazy Canadian</div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#week1" class="nav-link active">Week 1</a>
+        <a href="#week2" class="nav-link">Week 2</a>
+        <a href="#week3" class="nav-link">Week 3</a>
+        <a href="#week4" class="nav-link">Week 4</a>
+        <a href="#ongoing" class="nav-link">Ongoing</a>
+        <a href="#tips" class="nav-link">Tips</a>
+        <a href="#hashtags" class="nav-link">Hashtags</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- WEEK 1 -->
+      <section id="week1" class="week-section">
+        <div class="week-header">
+          <div class="week-number">1</div>
+          <div>
+            <h2 class="week-title">Introduction & Core Value</h2>
+            <p class="week-subtitle">
+              Establish your brand identity and showcase what makes Kosovo Life
+              unique
+            </p>
+          </div>
+        </div>
+
+        <div class="days-grid">
+          <!-- Day 1 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">01</div>
+                <div class="day-info">
+                  <span class="day-name">Monday</span>
+                  <span class="day-date">Grand Launch</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">FB</span>
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🚀 Grand Launch Announcement</h3>
+              <span class="post-type">📹 Video / Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>
+                    Hook: "What if everything you needed to live in Kosovo was
+                    in ONE place?"
+                  </li>
+                  <li>Introduce yourself as the "Crazy Canadian"</li>
+                  <li>Show quick clips: your family, cottage, village, dogs</li>
+                  <li>End with: "Over 100 locations. Real recommendations."</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Link in bio — explore now 🇽🇰"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 2 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">02</div>
+                <div class="day-info">
+                  <span class="day-name">Tuesday</span>
+                  <span class="day-date">Your Story</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🍁 Your Story (The "Why")</h3>
+              <span class="post-type">📹 Storytelling Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"In 2022, we sold everything in Canada and moved..."</li>
+                  <li>Share the journey: Turkey → Albania → Kosovo</li>
+                  <li>Include photos from "Our Journey in Pictures"</li>
+                  <li>
+                    "Locals kept asking 'Why are you here? That's crazy!'"
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Follow along for the crazy adventures 🍁"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 3 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">03</div>
+                <div class="day-info">
+                  <span class="day-name">Wednesday</span>
+                  <span class="day-date">Discounts</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">💎 Exclusive Member Discounts Reveal</h3>
+              <span class="post-type">📊 Graphic Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Want to save money in Kosovo? 💎"</li>
+                  <li>Big Apple Real Estate — 10% commission back to YOU</li>
+                  <li>
+                    Turkish Tailor — 15% off suits, 10% off leather jackets
+                  </li>
+                  <li>ROS Leather — 10% off products under €100</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Sign up free at KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 4 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">04</div>
+                <div class="day-info">
+                  <span class="day-name">Thursday</span>
+                  <span class="day-date">Healthcare</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">FB</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🏥 Top Pick Feature: Healthcare</h3>
+              <span class="post-type">📸 Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>
+                    "Finding good healthcare as a foreigner can be stressful."
+                  </li>
+                  <li>Feature: Spitali Amerikan (private hospital)</li>
+                  <li>Feature: Komoran Hospital</li>
+                  <li>
+                    Feature: Oki Chiropractic — "Best in Prishtina... PERIOD"
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "All locations with maps on KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 5 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">05</div>
+                <div class="day-info">
+                  <span class="day-name">Friday</span>
+                  <span class="day-date">Weekend Adventure</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🌊 White Drin Waterfall</h3>
+              <span class="post-type">📹 Video / Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>
+                    "This weekend, visit Kosovo's most beautiful waterfall"
+                  </li>
+                  <li>Show the waterfall, riverside restaurant</li>
+                  <li>Mention underground cave tour</li>
+                  <li>
+                    Personal tip: "Small fee for caves — totally worth it"
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "More hidden gems → Tourism category"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 6 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">06</div>
+                <div class="day-info">
+                  <span class="day-name">Saturday</span>
+                  <span class="day-date">Rescue Dogs</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🐾 Meet the Rescue Dogs</h3>
+              <span class="post-type">📹 Emotional Storytelling</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>Introduce Rosco, Napoleon, and Luna</li>
+                  <li>"Rosco was freezing by a streetlamp..."</li>
+                  <li>"Luna was wandering in traffic..."</li>
+                  <li>Show transformation photos</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Learn how to help at KosovoLife.com/help-dogs"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 7 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">07</div>
+                <div class="day-info">
+                  <span class="day-name">Sunday</span>
+                  <span class="day-date">Engagement</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">Stories</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">📊 Community Poll</h3>
+              <span class="post-type">🗳️ Interactive Poll</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"What do you need MOST help with as a foreigner?"</li>
+                  <li>Option: Finding an apartment</li>
+                  <li>Option: Residency permits</li>
+                  <li>Option: Healthcare / Just exploring!</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Whatever you choose, I've got you covered"</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WEEK 2 -->
+      <section id="week2" class="week-section">
+        <div class="week-header">
+          <div class="week-number">2</div>
+          <div>
+            <h2 class="week-title">Categories Deep Dive</h2>
+            <p class="week-subtitle">
+              Showcase the depth of content across different categories
+            </p>
+          </div>
+        </div>
+
+        <div class="days-grid">
+          <!-- Day 8 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">08</div>
+                <div class="day-info">
+                  <span class="day-name">Monday</span>
+                  <span class="day-date">Residency</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🛂 Residency Services Launch</h3>
+              <span class="post-type">📊 Educational Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Thinking about LIVING in Kosovo?"</li>
+                  <li>Eligibility evaluation, Document checklist</li>
+                  <li>Pricing: Basic €49 → Full A-Z €499</li>
+                  <li>Business+Residency Package €900</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Book a free 15-minute call"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 9 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">09</div>
+                <div class="day-info">
+                  <span class="day-name">Tuesday</span>
+                  <span class="day-date">Food</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🍽️ Best Restaurants Spotlight</h3>
+              <span class="post-type">📹 Video / Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>Bella Restaurant — "Think Tuscany... but in Kosovo"</li>
+                  <li>AJK — "Great food, excellent prices"</li>
+                  <li>Thai Food House — Authentic Thai in Kosovo!</li>
+                  <li>Mr. Fisher — "Underwater dining vibes, date night"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Full list with maps on KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 10 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">10</div>
+                <div class="day-info">
+                  <span class="day-name">Wednesday</span>
+                  <span class="day-date">Recreation</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🎮 Hyperactive: Best Family Fun</h3>
+              <span class="post-type">📹 Fun Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Best family activity in Kosovo? HYPERACTIVE 🏎️"</li>
+                  <li>Go-karts, escape rooms, laser tag</li>
+                  <li>Arcade, bowling, darts, billiards</li>
+                  <li>"My kids LOVE this place"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "More recreation spots on KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 11 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">11</div>
+                <div class="day-info">
+                  <span class="day-name">Thursday</span>
+                  <span class="day-date">Shopping</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🧵 Handmade Quality Shopping</h3>
+              <span class="post-type">📸 Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Forget fast fashion. OLD-WORLD craftsmanship"</li>
+                  <li>Turkish Tailor — handmade suits, coats, shoes</li>
+                  <li>ROS Leather — "Masters and artists. Truly."</li>
+                  <li>Remind about member discounts</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Sign up FREE for discounts"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 12 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">12</div>
+                <div class="day-info">
+                  <span class="day-name">Friday</span>
+                  <span class="day-date">Tourism</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🕳️ Gadime Caves</h3>
+              <span class="post-type">📹 Photo/Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Hidden underground in Kosovo: Gadime Caves"</li>
+                  <li>Share what to expect</li>
+                  <li>Location info</li>
+                  <li>Weekend trip suggestion</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Plan your trip → Tourism category"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 13 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">13</div>
+                <div class="day-info">
+                  <span class="day-name">Saturday</span>
+                  <span class="day-date">Help Dogs</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🐕 Interview with Argjenta Dociqi</h3>
+              <span class="post-type">📹 Interview Clips</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Over 2,000 dogs rescued. Decades of dedication."</li>
+                  <li>"I promised the dogs would never be forgotten"</li>
+                  <li>Rescue process: vet → fostering → flight → adoption</li>
+                  <li>Flight volunteers needed to USA/Canada</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Donate, foster, or volunteer"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 14 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">14</div>
+                <div class="day-info">
+                  <span class="day-name">Sunday</span>
+                  <span class="day-date">Community</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">Stories</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">📣 User Testimonial Request</h3>
+              <span class="post-type">💬 Engagement</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Are you a foreigner living in Kosovo?"</li>
+                  <li>"I want to hear YOUR story! 🌍"</li>
+                  <li>Ask followers to DM experiences</li>
+                  <li>Promise to feature them on the site</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "DM me your story"</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WEEK 3 -->
+      <section id="week3" class="week-section">
+        <div class="week-header">
+          <div class="week-number">3</div>
+          <div>
+            <h2 class="week-title">Building Trust & Authority</h2>
+            <p class="week-subtitle">
+              Establish credibility through detailed recommendations and
+              personal stories
+            </p>
+          </div>
+        </div>
+
+        <div class="days-grid">
+          <!-- Day 15 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">15</div>
+                <div class="day-info">
+                  <span class="day-name">Monday</span>
+                  <span class="day-date">Apartments</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🏠 Big Apple Real Estate</h3>
+              <span class="post-type">📸 Recommendation</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Need an apartment in Prishtina? Contact Fiton 📱"</li>
+                  <li>5.0 rating</li>
+                  <li>Member discount: 10% commission back to YOU</li>
+                  <li>WhatsApp: +377 44 799 407</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "More rental resources on KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 16 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">16</div>
+                <div class="day-info">
+                  <span class="day-name">Tuesday</span>
+                  <span class="day-date">Safety</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🚨 Emergency Services Awareness</h3>
+              <span class="post-type">📊 Informational Graphic</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Know your emergency resources in Kosovo 🚨"</li>
+                  <li>Emergency Management Services</li>
+                  <li>Central Police Station location</li>
+                  <li>Department of Citizenship & Migration</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Save this post. You might need it."</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 17 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">17</div>
+                <div class="day-info">
+                  <span class="day-name">Wednesday</span>
+                  <span class="day-date">Nature</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🏔️ Mirusha Waterfalls</h3>
+              <span class="post-type">📹 Video/Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"If you're a little daring... climb up for MORE"</li>
+                  <li>Great picnic spot</li>
+                  <li>Parking close to falls</li>
+                  <li>Adventure vibes</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "More nature spots → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 18 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">18</div>
+                <div class="day-info">
+                  <span class="day-name">Thursday</span>
+                  <span class="day-date">Arts</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🎨 Anna's Art Atelier</h3>
+              <span class="post-type">📸 Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"A creative home where culture comes alive"</li>
+                  <li>Painting classes, Ukrainian Petrykivka style</li>
+                  <li>Watercolor workshops</li>
+                  <li>Art retreats</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Arts & crafts category on KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 19 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">19</div>
+                <div class="day-info">
+                  <span class="day-name">Friday</span>
+                  <span class="day-date">Adventure</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🏔️ Shtepia Alpike Ranch</h3>
+              <span class="post-type">📹 Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"5 minutes from Peja. Feels like another world."</li>
+                  <li>Big Swing, Zip Line, ATV tours</li>
+                  <li>Horse riding, farm-to-table restaurant</li>
+                  <li>⭐ 4.8 rating</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Tourism category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 20 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">20</div>
+                <div class="day-info">
+                  <span class="day-name">Saturday</span>
+                  <span class="day-date">Bakery</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🍰 Luisa Cake Spotlight</h3>
+              <span class="post-type">📸 Mouthwatering Photos</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"The best desserts I've EVER had 🍰"</li>
+                  <li>Homemade specialty cakes, muffins</li>
+                  <li>"Caramel cake was delicious, not too sweet"</li>
+                  <li>⭐ 5.0 rating</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Bakery category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 21 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">21</div>
+                <div class="day-info">
+                  <span class="day-name">Sunday</span>
+                  <span class="day-date">Live Q&A</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">Stories</span>
+                <span class="platform-tag">LIVE</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🎙️ Live Q&A Session</h3>
+              <span class="post-type">🔴 Live Stream</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Ask me ANYTHING about living in Kosovo!"</li>
+                  <li>Answer questions about residency, costs, culture</li>
+                  <li>Direct people to relevant website pages</li>
+                  <li>Build community connection</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Join the live conversation"</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WEEK 4 -->
+      <section id="week4" class="week-section">
+        <div class="week-header">
+          <div class="week-number">4</div>
+          <div>
+            <h2 class="week-title">Expansion & Call to Action</h2>
+            <p class="week-subtitle">
+              Drive conversions and expand community involvement
+            </p>
+          </div>
+        </div>
+
+        <div class="days-grid">
+          <!-- Day 22 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">22</div>
+                <div class="day-info">
+                  <span class="day-name">Monday</span>
+                  <span class="day-date">Business</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">📢 Advertise With Us</h3>
+              <span class="post-type">💼 Business Pitch</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Are you a local business in Kosovo? 🏪"</li>
+                  <li>"Reach the growing community of foreigners"</li>
+                  <li>Explain ad submission process</li>
+                  <li>"Your ad gets reviewed and published"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Submit your ad → KosovoLife.com/advertise"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 23 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">23</div>
+                <div class="day-info">
+                  <span class="day-name">Tuesday</span>
+                  <span class="day-date">Market</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🍜 Bonsai Asian Market</h3>
+              <span class="post-type">📸 Carousel</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Craving Asian food? This market has EVERYTHING"</li>
+                  <li>Ramen noodles, rice wraps, sauces, snacks</li>
+                  <li>"They even have a ramen station!"</li>
+                  <li>⭐ 4.0 rating</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Marketplace category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 24 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">24</div>
+                <div class="day-info">
+                  <span class="day-name">Wednesday</span>
+                  <span class="day-date">Movies</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🎬 CineStar Megaplex</h3>
+              <span class="post-type">📸 Fun Graphic</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Best movie theater in Kosovo 🎬"</li>
+                  <li>CineStar Megaplex at Prishtina Mall</li>
+                  <li>⭐ 5.0 rating</li>
+                  <li>"Date night or family outing — this is it"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Recreation category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 25 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">25</div>
+                <div class="day-info">
+                  <span class="day-name">Thursday</span>
+                  <span class="day-date">Pets</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🐾 Vetpoint: Trusted Vet Care</h3>
+              <span class="post-type">📸 Pet-Focused</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Got a furry friend? Here's the vet I trust 🐾"</li>
+                  <li>Vetpoint — ⭐ 5.0 rating</li>
+                  <li>Share photo of your dogs at the vet</li>
+                  <li>Personal recommendation</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Pets category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 26 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">26</div>
+                <div class="day-info">
+                  <span class="day-name">Friday</span>
+                  <span class="day-date">Parks</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">IG</span>
+                <span class="platform-tag">TT</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🌲 Germia Park</h3>
+              <span class="post-type">📹 Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Largest park in Prishtina. Weekend escape 🌲"</li>
+                  <li>Show walking paths, nature, activities</li>
+                  <li>⭐ 4.7 rating</li>
+                  <li>Perfect for families</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Recreation category → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 27 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">27</div>
+                <div class="day-info">
+                  <span class="day-name">Saturday</span>
+                  <span class="day-date">Donation</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">💰 Help Dogs: How to Donate</h3>
+              <span class="post-type">❤️ Donation Appeal</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"It costs $800-$1,500 to rescue ONE dog 🐕"</li>
+                  <li>Vet care, vaccinations, microchipping</li>
+                  <li>Foster care, travel crate, flight</li>
+                  <li>"Your donation saves lives"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Donate now → KosovoLife.com/help-dogs"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 28 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">28</div>
+                <div class="day-info">
+                  <span class="day-name">Sunday</span>
+                  <span class="day-date">Recap</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">Stories</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">📋 Recap Week</h3>
+              <span class="post-type">📊 Highlights Recap</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"This week on KosovoLife:"</li>
+                  <li>Quick recap of all featured locations</li>
+                  <li>Encourage saves and shares</li>
+                  <li>Highlight engagement</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Check out KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 29 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">29</div>
+                <div class="day-info">
+                  <span class="day-name">Monday</span>
+                  <span class="day-date">Seasonal</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">⛷️ Brezovica Ski Hill</h3>
+              <span class="post-type">📹 Photo/Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Winter is coming... and so is ski season ⛷️"</li>
+                  <li>Brezovica Ski Hill</li>
+                  <li>⭐ 3.0 rating — honest review</li>
+                  <li>"Room for improvement, but it's what we've got!"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Recreation → KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Day 30 -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-badge">
+                <div class="day-num">30</div>
+                <div class="day-info">
+                  <span class="day-name">Tuesday</span>
+                  <span class="day-date">Thank You</span>
+                </div>
+              </div>
+              <div class="platform-tags">
+                <span class="platform-tag">ALL</span>
+              </div>
+            </div>
+            <div class="day-content">
+              <h3 class="day-title">🙏 Thank You + What's Next</h3>
+              <span class="post-type">📹 Personal Video</span>
+
+              <div class="content-section">
+                <div class="content-label">📝 Content</div>
+                <ul class="content-list">
+                  <li>"Thank you for being part of this journey 🙏"</li>
+                  <li>Reflect on the launch month</li>
+                  <li>Tease upcoming content, new features</li>
+                  <li>"This is just the beginning"</li>
+                </ul>
+              </div>
+
+              <div class="cta-box">
+                <p>📌 CTA: "Join the community — KosovoLife.com"</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ongoing Content Schedule -->
+      <section id="ongoing" class="special-section">
+        <h2>📅 Ongoing Content Themes (After Launch)</h2>
+        <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 30px">
+          Maintain consistent posting rhythm with these weekly themes:
+        </p>
+
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Theme</th>
+              <th>Content Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="day-icon">📍</span>Monday</td>
+              <td>New Location Spotlight</td>
+              <td>Feature a new place from your 100+ locations</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">🛂</span>Tuesday</td>
+              <td>Residency Tips / Expat Advice</td>
+              <td>Share practical tips for living in Kosovo</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">🗺️</span>Wednesday</td>
+              <td>Hidden Gems / Tourism</td>
+              <td>Explore lesser-known destinations</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">🍽️</span>Thursday</td>
+              <td>Food & Restaurants</td>
+              <td>Restaurant reviews and food discoveries</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">🎯</span>Friday</td>
+              <td>Weekend Plans / Activities</td>
+              <td>What to do this weekend</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">🐕</span>Saturday</td>
+              <td>Help Dogs Updates</td>
+              <td>Rescue stories, donation appeals, success stories</td>
+            </tr>
+            <tr>
+              <td><span class="day-icon">💬</span>Sunday</td>
+              <td>Community Stories / Q&A</td>
+              <td>Feature followers, answer questions</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Tips Section -->
+      <section id="tips" class="week-section">
+        <div class="week-header">
+          <div class="week-number">💡</div>
+          <div>
+            <h2 class="week-title">Quick Tips for All Posts</h2>
+            <p class="week-subtitle">
+              Best practices to maximize engagement and reach
+            </p>
+          </div>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-number">1</div>
+            <h4>📍 Location Tags</h4>
+            <p>
+              Always include location tags — Prishtina, Kosovo, and relevant
+              cities to increase discoverability.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-number">2</div>
+            <h4>🔄 Cross-Post Smartly</h4>
+            <p>
+              Adjust content per platform: Reels for Instagram, shorter for
+              TikTok, longer for Facebook.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-number">3</div>
+            <h4>💬 Engage in Comments</h4>
+            <p>
+              Respond to EVERY question. Build community through conversation.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-number">4</div>
+            <h4>📸 Story Takeovers</h4>
+            <p>
+              Feature followers' Kosovo experiences to build social proof and
+              engagement.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-number">5</div>
+            <h4>⏰ Post Consistently</h4>
+            <p>
+              Stick to your schedule. Consistency builds trust and algorithm
+              favor.
+            </p>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-number">6</div>
+            <h4>🎯 Clear CTAs</h4>
+            <p>
+              Every post should have ONE clear call-to-action directing to your
+              website.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hashtags Section -->
+      <section id="hashtags" class="week-section">
+        <div class="week-header">
+          <div class="week-number">#</div>
+          <div>
+            <h2 class="week-title">Recommended Hashtags</h2>
+            <p class="week-subtitle">
+              Copy and paste these hashtags for maximum reach
+            </p>
+          </div>
+        </div>
+
+        <div class="hashtags-container">
+          <span class="hashtag">#KosovoLife</span>
+          <span class="hashtag">#ExpatsInKosovo</span>
+          <span class="hashtag">#LivingInKosovo</span>
+          <span class="hashtag">#CrazyCanadian</span>
+          <span class="hashtag">#Kosovo</span>
+          <span class="hashtag">#Prishtina</span>
+          <span class="hashtag">#ExpatLife</span>
+          <span class="hashtag">#DigitalNomad</span>
+          <span class="hashtag">#MoveAbroad</span>
+          <span class="hashtag">#KosovoTravel</span>
+          <span class="hashtag">#BalkanLife</span>
+          <span class="hashtag">#ExploreBalkans</span>
+          <span class="hashtag">#KosovoFood</span>
+          <span class="hashtag">#PrishtinaLife</span>
+          <span class="hashtag">#Balkans</span>
+          <span class="hashtag">#TravelKosovo</span>
+          <span class="hashtag">#ForeignerInKosovo</span>
+          <span class="hashtag">#KosovoTourism</span>
+          <span class="hashtag">#StreetDogsKosovo</span>
+          <span class="hashtag">#AdoptDontShop</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-logo">Kosovo <span>Life</span></div>
+      <p>30-Day Social Media Launch Strategy</p>
+      <p style="margin-top: 8px; opacity: 0.6">
+        Created for The Crazy Canadian 🍁
+      </p>
+    </footer>
+
+    <script>
+      // Smooth scroll for navigation
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+          // Update active state
+          document
+            .querySelectorAll(".nav-link")
+            .forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Update active nav on scroll
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 100;
+          if (scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Animate cards on scroll
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll(".day-card").forEach((card) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition = "all 0.5s ease-out";
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>
